@@ -1,0 +1,30 @@
+﻿<Window x:Class="Яковлев.Istoriy"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Яковлев"
+        mc:Ignorable="d"
+        Title="История покупок" Height="466" Width="965"
+        Background="{StaticResource DarkBackground}">
+    <Grid>
+        <DataGrid Name="ist" Margin="10,45,10,10" AutoGenerateColumns="False" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Дата" Binding="{Binding Дата, StringFormat={}{0:dd.MM.yyyy HH:mm}}" />
+                <DataGridTextColumn Header="ID Заказа" Binding="{Binding ID_Истории}" />
+                <DataGridTextColumn Header="Название" Binding="{Binding Назнвание}" />
+                <DataGridTextColumn Header="Количество" Binding="{Binding Количество, StringFormat={}{0} шт.}" />
+                <DataGridTextColumn Header="Цена" Binding="{Binding Цена, StringFormat={}{0:N2} руб.}" />
+                <DataGridTextColumn Header="Статус" Binding="{Binding Статус}" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <!--<Button Content="Изменить дату" HorizontalAlignment="Left" Margin="104,10,0,0" VerticalAlignment="Top" Width="120" Height="30" Click="ChangeDateButton_Click"/>-->
+        <Button Content="Назад" HorizontalAlignment="Right" Margin="0,10,10,0" VerticalAlignment="Top" Width="89" Height="30" Click="Button_Click_1"/>
+        <!--<Button Content="Очистить" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Width="89" Height="30" Click="Button_Click_2"/>-->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top">
+            <DatePicker x:Name="dateFrom" Width="120" Margin="5,0" SelectedDateChanged="DatePicker_SelectedDateChanged"/>
+            <Label Content="по" Margin="5,0"/>
+            <DatePicker x:Name="dateTo" Width="120" Margin="5,0" SelectedDateChanged="DatePicker_SelectedDateChanged"/>
+        </StackPanel>
+    </Grid>
+</Window>

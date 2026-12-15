@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="43d60d4974e347259985929ad205b17d" Name="Diagram1">
+        <EntityTypeShape EntityType="Model.sysdiagrams" Width="1.5" PointX="2.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.Заказ" Width="1.5" PointX="5.25" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.История_покупок" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.Карточка_товара" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.Клиенты" Width="1.5" PointX="7.5" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.Никултитул" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.Сотрудники" Width="1.5" PointX="7.5" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.Справочник_Должностей" Width="1.5" PointX="9.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.Справочник_Категории" Width="1.5" PointX="0.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.Товары" Width="1.5" PointX="3" PointY="4.75" IsExpanded="true" />
+        <AssociationConnector Association="Model.FK_Заказ_История_покупок" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_Заказ_Клиенты" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_Заказ_Сотрудники" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_Заказ_Товары" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_Клиенты_Заказ" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_Сотрудники_Заказ" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_Товары_Карточка_товара" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_Товары_Никултитул" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_Справочник_Должностей_Сотрудники1" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_Товары_Справочник_Категории1" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
