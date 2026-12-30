@@ -1,0 +1,72 @@
+<Window x:Class="ElectroShop.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Товар" Width="660" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False" Icon="app.ico">
+    <StackPanel Margin="26,22,26,22">
+        <TextBlock x:Name="TitleText" Text="Новый товар" FontSize="21" FontWeight="Bold"/>
+        <TextBlock x:Name="SubtitleText" Text="Заполните карточку товара" Style="{StaticResource PageSubtitle}"/>
+
+        <TextBlock Text="НАЗВАНИЕ*" Style="{StaticResource CaptionText}" Margin="0,16,0,5"/>
+        <TextBox x:Name="NameBox" Style="{StaticResource InputBox}" AutomationProperties.AutomationId="ProductName"/>
+
+        <Grid Margin="0,11,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="АРТИКУЛ*" Style="{StaticResource CaptionText}" Margin="0,0,0,5"/>
+                <TextBox x:Name="ArticleBox" Style="{StaticResource InputBox}" AutomationProperties.AutomationId="ProductArticle"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="КАТЕГОРИЯ*" Style="{StaticResource CaptionText}" Margin="0,0,0,5"/>
+                <ComboBox x:Name="CategoryCombo" Style="{StaticResource InputCombo}" SelectedValuePath="Id" AutomationProperties.AutomationId="ProductCategory">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate><TextBlock Text="{Binding Display}"/></DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+        </Grid>
+
+        <Grid Margin="0,11,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="ЦЕНА, ₽*" Style="{StaticResource CaptionText}" Margin="0,0,0,5"/>
+                <TextBox x:Name="PriceBox" Style="{StaticResource InputBox}" AutomationProperties.AutomationId="ProductPrice"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="ОСТАТОК НА СКЛАДЕ, ШТ*" Style="{StaticResource CaptionText}" Margin="0,0,0,5"/>
+                <TextBox x:Name="StockBox" Style="{StaticResource InputBox}" AutomationProperties.AutomationId="ProductStock"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Margin="0,14,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="176"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="ФОТО ТОВАРА" Style="{StaticResource CaptionText}" Margin="0,0,0,5"/>
+                <Border Width="170" Height="170" CornerRadius="12" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                    <Grid>
+                        <TextBlock x:Name="PhotoPlaceholder" Text="&#xEB9F;" FontFamily="Segoe MDL2 Assets" FontSize="38" Foreground="{DynamicResource MutedBrush}" Opacity="0.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Image x:Name="PhotoPreview" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Grid>
+                </Border>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="Выбрать фото" Style="{StaticResource SecondaryButton}" Padding="9,6" MinHeight="32" FontSize="12" Click="PickPhoto_Click" AutomationProperties.AutomationId="ProductPickPhoto"/>
+                    <Button Content="Удалить" Style="{StaticResource DangerButton}" Padding="8,6" MinHeight="32" FontSize="12" Margin="6,0,0,0" Click="RemovePhoto_Click" AutomationProperties.AutomationId="ProductRemovePhoto"/>
+                </StackPanel>
+                <TextBlock x:Name="PhotoInfo" Style="{StaticResource MutedText}" FontSize="10.5" Margin="0,5,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="ОПИСАНИЕ" Style="{StaticResource CaptionText}" Margin="0,0,0,5"/>
+                <TextBox x:Name="DescBox" Style="{StaticResource InputBox}" Height="72" Padding="10,7" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"/>
+                <TextBlock Text="ХАРАКТЕРИСТИКИ (каждая с новой строки)" Style="{StaticResource CaptionText}" Margin="0,10,0,5"/>
+                <TextBox x:Name="SpecsBox" Style="{StaticResource InputBox}" Height="72" Padding="10,7" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Отмена" Style="{StaticResource SecondaryButton}" MinWidth="110" Margin="0,0,10,0" IsCancel="True"/>
+            <Button x:Name="SaveButton" Content="Сохранить" Style="{StaticResource PrimaryButton}" MinWidth="150" Click="Save_Click" AutomationProperties.AutomationId="ProductSave"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

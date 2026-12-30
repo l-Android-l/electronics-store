@@ -1,0 +1,28 @@
+<Window x:Class="ElectroShop.ReviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Отзыв о товаре" Width="500" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False" Icon="app.ico">
+    <StackPanel Margin="26,22,26,22">
+        <TextBlock x:Name="TitleText" Text="Оставить отзыв" FontSize="21" FontWeight="Bold"/>
+        <TextBlock x:Name="ProductText" Style="{StaticResource PageSubtitle}" TextWrapping="Wrap"/>
+
+        <TextBlock Text="ОЦЕНКА" Style="{StaticResource CaptionText}" Margin="0,18,0,6"/>
+        <ComboBox x:Name="RatingCombo" Style="{StaticResource InputCombo}" SelectedValuePath="Value" AutomationProperties.AutomationId="ReviewRating">
+            <ComboBox.ItemTemplate>
+                <DataTemplate><TextBlock Text="{Binding Title}"/></DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock Text="ТЕКСТ ОТЗЫВА" Style="{StaticResource CaptionText}" Margin="0,14,0,6"/>
+        <TextBox x:Name="TextBox" Style="{StaticResource InputBox}" Height="Auto" MinHeight="120" Padding="11,9" AcceptsReturn="True" TextWrapping="Wrap"
+                 VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.AutomationId="ReviewText"/>
+
+        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="Отмена" Style="{StaticResource SecondaryButton}" MinWidth="110" Margin="0,0,10,0" IsCancel="True"/>
+            <Button x:Name="SaveButton" Content="Сохранить отзыв" Style="{StaticResource PrimaryButton}" MinWidth="150" Click="Save_Click" AutomationProperties.AutomationId="ReviewSave"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

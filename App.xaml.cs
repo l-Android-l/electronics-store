@@ -1,17 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
+using System;
 using System.Windows;
+using System.Windows.Threading;
 
-namespace Яковлев
+namespace ElectroShop
 {
-    /// <summary>
-    /// Логика взаимодействия для App.xaml
-    /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+            DispatcherUnhandledException += OnDispatcherUnhandledException;
+            ThemeManager.Apply(ThemeManager.Load());
+        }
+
+        private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+        {
+            try { System.IO.File.WriteAllText(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "electroshop-error.txt"), e.Exception.ToString()); } catch { }
+            MessageBox.Show("Произошла ошибка:\n\n" + e.Exception.Message,
+                "Магазин электротехники", MessageBoxButton.OK, MessageBoxImage.Error);
+            e.Handled = true;
+        }
     }
 }

@@ -1,0 +1,73 @@
+<Window x:Class="ElectroShop.OrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказ" Width="780" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False" Icon="app.ico">
+    <StackPanel Margin="24,20,24,20">
+        <Grid>
+            <StackPanel>
+                <TextBlock x:Name="TitleText" Text="Заказ" FontSize="21" FontWeight="Bold"/>
+                <TextBlock x:Name="DateText" Style="{StaticResource PageSubtitle}"/>
+            </StackPanel>
+            <Border x:Name="StatusChip" CornerRadius="9" Padding="12,5" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <TextBlock x:Name="StatusText" FontSize="12" FontWeight="SemiBold"/>
+            </Border>
+        </Grid>
+
+        <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="10" Padding="14,11" Margin="0,16,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="КЛИЕНТ" Style="{StaticResource CaptionText}"/>
+                    <TextBlock x:Name="ClientText" FontSize="12.5" FontWeight="SemiBold" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="СОТРУДНИК" Style="{StaticResource CaptionText}"/>
+                    <TextBlock x:Name="EmployeeText" FontSize="12.5" FontWeight="SemiBold" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="ПОЗИЦИЙ" Style="{StaticResource CaptionText}"/>
+                    <TextBlock x:Name="ItemsCountText" FontSize="12.5" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <StackPanel x:Name="CommentPanel" Margin="0,12,0,0" Visibility="Collapsed">
+            <TextBlock Text="КОММЕНТАРИЙ" Style="{StaticResource CaptionText}"/>
+            <TextBlock x:Name="CommentText" FontSize="12.5" TextWrapping="Wrap" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <TextBlock Text="СОСТАВ ЗАКАЗА" Style="{StaticResource CaptionText}" Margin="0,16,0,7"/>
+        <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="4,2">
+            <DataGrid x:Name="ItemsGrid" Style="{StaticResource DataTable}" MaxHeight="240" RowHeight="38">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ТОВАР" Binding="{Binding ProductName}" Width="*"/>
+                    <DataGridTextColumn Header="АРТИКУЛ" Binding="{Binding Article}" Width="86"/>
+                    <DataGridTextColumn Header="КОЛ-ВО" Binding="{Binding Quantity}" Width="66"/>
+                    <DataGridTextColumn Header="ЦЕНА" Binding="{Binding PriceText}" Width="96"/>
+                    <DataGridTextColumn Header="СУММА" Binding="{Binding LineTotalText}" Width="106"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Grid Margin="0,14,0,0">
+            <TextBlock Text="Итого по заказу" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <TextBlock x:Name="TotalText" Text="0 ₽" FontSize="22" FontWeight="Bold" HorizontalAlignment="Right"/>
+        </Grid>
+
+        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
+        <TextBlock x:Name="NoteText" Style="{StaticResource MutedText}" Margin="0,10,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+
+        <Grid Margin="0,18,0,0">
+            <Button Content="Закрыть" Style="{StaticResource SecondaryButton}" MinWidth="100" HorizontalAlignment="Left" Click="Close_Click" IsCancel="True"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="CancelOrderButton" AutomationProperties.AutomationId="OrderCancel" Content="Отменить заказ" Style="{StaticResource DangerButton}" MinWidth="150" Click="CancelOrder_Click" Visibility="Collapsed"/>
+                <Button x:Name="NextStatusButton" Content="Взять в сборку" Style="{StaticResource PrimaryButton}" MinWidth="160" Margin="10,0,0,0" Click="NextStatus_Click" Visibility="Collapsed" AutomationProperties.AutomationId="OrderNextStatus"/>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</Window>

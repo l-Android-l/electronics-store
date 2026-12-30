@@ -1,0 +1,93 @@
+<UserControl x:Class="ElectroShop.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="0,0,4,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <!-- Тема -->
+                <Border Style="{StaticResource Card}" Padding="18,16">
+                    <StackPanel>
+                        <TextBlock Text="Оформление" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock Text="Тема интерфейса" Style="{StaticResource CaptionText}" Margin="0,14,0,6"/>
+                        <UniformGrid Columns="2">
+                            <Button x:Name="DarkThemeButton" Content="🌙  Тёмная" Height="44" Click="DarkTheme_Click" AutomationProperties.AutomationId="ThemeDark"/>
+                            <Button x:Name="LightThemeButton" Content="☀  Светлая" Height="44" Margin="10,0,0,0" Click="LightTheme_Click" AutomationProperties.AutomationId="ThemeLight"/>
+                        </UniformGrid>
+                        <TextBlock Text="Тёмная тема снижает нагрузку на глаза при работе вечером, светлая — привычна для офиса. Выбор сохраняется между запусками." Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Пароль -->
+                <Border Style="{StaticResource Card}" Padding="18,16" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Смена пароля" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock Text="Пароль хранится в базе в виде SHA-256 хэша с индивидуальной солью." Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        <TextBlock Text="ТЕКУЩИЙ ПАРОЛЬ" Style="{StaticResource CaptionText}" Margin="0,14,0,5"/>
+                        <PasswordBox x:Name="CurPassBox" Style="{StaticResource InputPassword}" AutomationProperties.AutomationId="CurPass"/>
+                        <TextBlock Text="НОВЫЙ ПАРОЛЬ" Style="{StaticResource CaptionText}" Margin="0,10,0,5"/>
+                        <PasswordBox x:Name="NewPassBox" Style="{StaticResource InputPassword}" AutomationProperties.AutomationId="NewPass"/>
+                        <TextBlock Text="ПОВТОРИТЕ НОВЫЙ ПАРОЛЬ" Style="{StaticResource CaptionText}" Margin="0,10,0,5"/>
+                        <PasswordBox x:Name="NewPassBox2" Style="{StaticResource InputPassword}" AutomationProperties.AutomationId="NewPass2"/>
+                        <TextBlock x:Name="PassStatus" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
+                        <Button Content="Изменить пароль" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,14,0,0" Click="ChangePassword_Click" AutomationProperties.AutomationId="ChangePasswordButton"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Резервное копирование -->
+                <Border x:Name="BackupPanel" Style="{StaticResource Card}" Padding="18,16" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Резервное копирование" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock Text="Полная копия базы данных SQL Server (файл .bak). Копию можно восстановить в SQL Server Management Studio." Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        <Button Content="Создать резервную копию..." Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,14,0,0" Click="Backup_Click" AutomationProperties.AutomationId="BackupButton"/>
+                        <TextBlock x:Name="BackupStatus" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <!-- О программе -->
+                <Border Style="{StaticResource Card}" Padding="18,16">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Image Source="/app.png" Width="54" Height="54" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <StackPanel Grid.Column="1" Margin="14,2,0,0">
+                                <TextBlock Text="Магазин электротехники" FontSize="18" FontWeight="Bold"/>
+                                <TextBlock x:Name="VersionText" Text="Версия 2.0.0" Foreground="{DynamicResource AccentBrush}" FontSize="12.5" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,14,0,0" LineHeight="18"
+                                   Text="Информационная система магазина электротехнических товаров: каталог с фотографиями и отзывами, корзина, оформление и сборка заказов, складской учёт, клиенты, сотрудники, отчёты и журнал действий."/>
+                        <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="10" Padding="12,10" Margin="0,14,0,0">
+                            <StackPanel>
+                                <TextBlock Text="ДЕМОНСТРАЦИОННЫЕ УЧЁТНЫЕ ЗАПИСИ" Style="{StaticResource CaptionText}" Margin="0,0,0,6"/>
+                                <TextBlock Text="admin / admin123 — администратор" FontSize="12"/>
+                                <TextBlock Text="manager / manager123 — менеджер" FontSize="12" Margin="0,3,0,0"/>
+                                <TextBlock Text="sklad / sklad123 — кладовщик" FontSize="12" Margin="0,3,0,0"/>
+                                <TextBlock Text="client / client123 — клиент" FontSize="12" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,12,0,0"
+                                   Text="Технологии: C#, WPF, .NET Framework 4.8, MS SQL Server (LocalDB), ADO.NET. Автор: Андрей Яковлев · © 2026"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- БД -->
+                <Border Style="{StaticResource Card}" Padding="18,16" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="База данных" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="ServerText" FontSize="12.5" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                        <TextBlock x:Name="DbStatsText" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0" LineHeight="18"/>
+                        <Button Content="Проверить подключение" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="CheckDb_Click" AutomationProperties.AutomationId="CheckDbButton"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

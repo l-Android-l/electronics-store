@@ -1,0 +1,125 @@
+<Window x:Class="ElectroShop.ProductCardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ElectroShop"
+        Title="Карточка товара" Width="980" Height="740" MinWidth="820" MinHeight="560"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Icon="app.ico">
+    <Window.Resources>
+        <local:BytesToImageConverter x:Key="BytesToImage"/>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="24,22,24,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="330"/>
+                        <ColumnDefinition Width="22"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Photo -->
+                    <Border Height="300" CornerRadius="14" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <Grid>
+                            <TextBlock Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets" FontSize="54" Foreground="{DynamicResource MutedBrush}" Opacity="0.35" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Image x:Name="ProductImage" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Info -->
+                    <StackPanel Grid.Column="2">
+                        <TextBlock x:Name="CategoryText" Style="{StaticResource CaptionText}"/>
+                        <TextBlock x:Name="NameText" FontSize="23" FontWeight="Bold" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                        <TextBlock x:Name="ArticleText" Style="{StaticResource MutedText}" Margin="0,5,0,0"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                            <TextBlock x:Name="PriceText" FontSize="27" FontWeight="Bold"/>
+                            <Border x:Name="StockChip" CornerRadius="9" Padding="10,4" Margin="16,6,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="StockText" FontSize="11.5" FontWeight="SemiBold"/>
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock Text="ОПИСАНИЕ" Style="{StaticResource CaptionText}" Margin="0,18,0,5"/>
+                        <TextBlock x:Name="DescriptionText" FontSize="12.5" TextWrapping="Wrap" LineHeight="19" Foreground="{DynamicResource TextBrush}"/>
+
+                        <TextBlock Text="ХАРАКТЕРИСТИКИ" Style="{StaticResource CaptionText}" Margin="0,16,0,6"/>
+                        <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="10" Padding="13,10">
+                            <TextBlock x:Name="SpecsText" FontSize="12.5" TextWrapping="Wrap" LineHeight="20"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Reviews -->
+                <Border Style="{StaticResource Card}" Margin="0,20,0,6">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="ОТЗЫВЫ ПОКУПАТЕЛЕЙ" Style="{StaticResource CaptionText}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                                    <TextBlock x:Name="RatingValue" Text="0,0" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="RatingStars" Text="☆☆☆☆☆" FontSize="16" Foreground="{DynamicResource WarningBrush}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="RatingCount" Text="0 отзывов" Style="{StaticResource MutedText}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                                <Button x:Name="MyReviewEditButton" AutomationProperties.AutomationId="EditReview" Content="Редактировать мой отзыв" Style="{StaticResource SecondaryButton}" Click="EditMyReview_Click" Visibility="Collapsed"/>
+                                <Button x:Name="MyReviewDeleteButton" AutomationProperties.AutomationId="DeleteReview" Content="Удалить" Style="{StaticResource DangerButton}" Click="DeleteMyReview_Click" Margin="8,0,0,0" Visibility="Collapsed"/>
+                                <Button x:Name="AddReviewButton" AutomationProperties.AutomationId="AddReview" Content="Оставить отзыв" Style="{StaticResource PrimaryButton}" Click="AddReview_Click" Visibility="Collapsed"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <ItemsControl x:Name="ReviewsItems" Margin="0,12,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="10" Padding="13,10" Margin="0,0,0,8">
+                                        <StackPanel>
+                                            <Grid>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding ClientName}" FontSize="12.5" FontWeight="SemiBold"/>
+                                                    <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="7" Padding="7,2" Margin="8,0,0,0" Visibility="{Binding MineVisibility}">
+                                                        <TextBlock Text="{Binding MineText}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+                                                    </Border>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                    <TextBlock Text="{Binding Stars}" FontSize="12" Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding DateText}" Style="{StaticResource MutedText}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                                    <Button Content="Удалить" Style="{StaticResource LinkButton}" Foreground="{DynamicResource DangerBrush}" FontSize="11" Margin="12,0,0,0"
+                                                            Tag="{Binding Id}" Click="DeleteReview_Click" Visibility="{Binding DeleteVisibility}"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <TextBlock Text="{Binding Text}" FontSize="12.5" TextWrapping="Wrap" Margin="0,7,0,0" LineHeight="18"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="ReviewsEmpty" Text="Отзывов пока нет. Будьте первым, кто оценит товар." Style="{StaticResource MutedText}" Margin="0,6,0,4" Visibility="Collapsed"/>
+                        <TextBlock x:Name="ReviewHint" Text="Отзывы могут оставлять только зарегистрированные клиенты." Style="{StaticResource MutedText}" Margin="0,2,0,0" Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <Border Grid.Row="1" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,1,0,0" Padding="24,12">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="EditButton" AutomationProperties.AutomationId="CardEditProduct" Content="Редактировать товар" Style="{StaticResource SecondaryButton}" Click="Edit_Click" Visibility="Collapsed" Margin="0,0,10,0"/>
+                    <TextBlock x:Name="AddedText" Foreground="{DynamicResource SuccessBrush}" FontSize="12.5" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock Text="Количество:" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <Button Content="−" Style="{StaticResource SecondaryButton}" Width="34" Padding="0" Height="36" Click="QtyMinus_Click"/>
+                    <TextBox x:Name="QtyBox" Style="{StaticResource InputBox}" Width="54" Text="1" TextAlignment="Center" Margin="5,0" VerticalContentAlignment="Center" AutomationProperties.AutomationId="CardQty"/>
+                    <Button Content="+" Style="{StaticResource SecondaryButton}" Width="34" Padding="0" Height="36" Click="QtyPlus_Click"/>
+                    <Button x:Name="AddToCartButton" Content="В корзину" Style="{StaticResource PrimaryButton}" Margin="14,0,0,0" MinWidth="130" Click="AddToCart_Click" AutomationProperties.AutomationId="CardAddToCart"/>
+                    <Button Content="Закрыть" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" MinWidth="90" Click="Close_Click" IsCancel="True"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
